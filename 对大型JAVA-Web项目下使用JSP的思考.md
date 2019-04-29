@@ -76,25 +76,11 @@
 7. 这篇文章主要的目的是说jsp在大型外网java web项目中被淘汰掉，可没说jsp可以完全不学，对于一些学生朋友来说，jsp/servlet等相关的java web基础还是要掌握牢的，不然你以为springmvc这种框架是基于什么来写的？
 
 <script>
-$(document).ready(function() {
-   $("a[href^=http]").each(function(){
-      var excluded = [
-         // format for whitelist: 'google.com', 'apple.com', 'myawesomeblog.com'
-         // add your excluded domains here
-         ];
-      for(i=0; i<excluded.length; i++) {
-         if(this.href.indexOf(excluded[i]) != -1) {
-            return true;
-         }
-      }
-      if(this.href.indexOf(location.hostname) == -1) {
-           $(this).click(function() { return true; }); 
-           $(this).attr({
-               target: "_blank",
-               title: "Opens in a new window"
-           });
-           $(this).click();
-      }
-   })
-});
+var links = document.links;
+console.log('test');
+for (var i = 0, linksLength = links.length; i < linksLength; i++) {
+   if (links[i].hostname != window.location.hostname) {
+       links[i].target = '_blank';
+   } 
+}
 </script>
